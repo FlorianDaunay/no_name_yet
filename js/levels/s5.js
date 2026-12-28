@@ -1,0 +1,81 @@
+/* Secteur 5 — Trous de ver. */
+(globalThis.PERI_SECTORS = globalThis.PERI_SECTORS || []).push({
+  id: 's5', order: 5,
+  name: 'Trous de ver',
+  subtitle: 'Ce qui entre ici ressort ailleurs',
+  hue: 160,
+  levels: [
+    {
+      name: 'Raccourci',
+      hint: 'Un mur infranchissable barre la route. Mais un trou de ver conserve votre vitesse et votre position relative.',
+      start: { x: 200, y: 450 },
+      target: { x: 1400, y: 300, r: 34 },
+      walls: [{ x1: 800, y1: -500, x2: 800, y2: 1400 }],
+      portals: [{ ax: 500, ay: 450, bx: 1100, by: 300, r: 26 }],
+      shards: [{ x: 1250, y: 300 }],
+    },
+    {
+      name: 'La cellule',
+      hint: 'La balise est scellée. Une seule porte mène à l\'intérieur, et elle est ailleurs.',
+      start: { x: 200, y: 700 },
+      target: { x: 1300, y: 450 },
+      bodies: [{ x: 700, y: 450, r: 55, m: 14000, style: 'ice' }],
+      walls: [
+        { x1: 1150, y1: 280, x2: 1450, y2: 280 },
+        { x1: 1450, y1: 280, x2: 1450, y2: 620 },
+        { x1: 1450, y1: 620, x2: 1150, y2: 620 },
+        { x1: 1150, y1: 620, x2: 1150, y2: 280 },
+      ],
+      portals: [{ ax: 450, ay: 200, bx: 1230, by: 450, r: 26 }],
+      shards: [{ x: 332, y: 382 }, { x: 1262, y: 448 }],
+    },
+    {
+      name: 'Puits de gravité',
+      hint: 'Ressortir près d\'une planète, c\'est tomber dedans. Utilisez-la pour changer de cap.',
+      start: { x: 150, y: 200 },
+      target: { x: 1400, y: 780, r: 36 },
+      bodies: [{ x: 780, y: 830, r: 55, m: 10000, style: 'lava' }],
+      walls: [{ x1: -500, y1: 480, x2: 2100, y2: 480 }],
+      portals: [{ ax: 700, ay: 250, bx: 300, by: 560, r: 38 }],
+      shards: [{ x: 641, y: 576 }, { x: 1068, y: 681 }],
+    },
+    {
+      name: 'Chaîne',
+      hint: 'Deux paires, deux sauts. Le second portail attend à la sortie du premier.',
+      start: { x: 160, y: 760 },
+      target: { x: 1470, y: 600, r: 32 },
+      bodies: [
+        { x: 800, y: 380, r: 55, m: 14000, style: 'gas' },
+        { x: 1330, y: 740, r: 50, m: 14000, style: 'rock' },
+      ],
+      walls: [
+        { x1: 520, y1: -500, x2: 520, y2: 1400 },
+        { x1: 1080, y1: -500, x2: 1080, y2: 1400 },
+      ],
+      portals: [
+        { ax: 380, ay: 650, bx: 600, by: 700, r: 36 },
+        { ax: 1000, ay: 450, bx: 1220, by: 650, r: 36 },
+      ],
+      shards: [{ x: 816, y: 605 }],
+    },
+    {
+      name: 'Verrou orbital',
+      hint: 'Le trou de ver ouvre la cellule, mais l\'intérieur est habité. Observez la lune avant de plonger.',
+      start: { x: 180, y: 740 },
+      target: { x: 1250, y: 330, r: 28 },
+      bodies: [
+        { x: 760, y: 520, r: 50, m: 12000, style: 'ocean' },
+        { x: 1330, y: 470, r: 42, m: 9000, style: 'ice' },
+        { r: 18, m: 3000, style: 'moon', orbit: { cx: 1330, cy: 470, R: 105, period: 7, phase: 0.6, dir: 1 } },
+      ],
+      walls: [
+        { x1: 1130, y1: 220, x2: 1520, y2: 220 },
+        { x1: 1520, y1: 220, x2: 1520, y2: 720 },
+        { x1: 1520, y1: 720, x2: 1130, y2: 720 },
+        { x1: 1130, y1: 720, x2: 1130, y2: 220 },
+      ],
+      portals: [{ ax: 480, ay: 220, bx: 1200, by: 640, r: 34 }],
+      shards: [{ x: 327, y: 333 }, { x: 1273, y: 585 }],
+    },
+  ],
+});

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Périhélie</title>
+  <meta name="description" content="Un jeu de fronde gravitationnelle : lancez une sonde à travers planètes, lunes, trous de ver et trous noirs.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='12' fill='%23ffd070'/><ellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%2380d0ff' stroke-width='3' transform='rotate(-25 32 32)'/><circle cx='56' cy='22' r='4' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="title">
+  <canvas id="game"></canvas>
+
+  <!-- Titre -->
+  <div id="title" class="screen">
+    <div class="title-inner">
+      <h1>P<span>é</span>rih<span>é</span>lie</h1>
+      <p class="tagline">Une sonde. La gravité. Trente systèmes à traverser.</p>
+      <button id="btn-play" class="big-btn">Jouer</button>
+      <p class="keys">Cliquer-glisser pour viser · relâcher pour lancer · ←→↑↓ pour affiner (Maj = précis) · Espace pour lancer</p>
+    </div>
+  </div>
+
+  <!-- Sélection -->
+  <div id="select" class="screen">
+    <div class="select-top">
+      <button id="btn-back" class="ghost-btn">← Titre</button>
+      <h1 class="small-title">Périhélie</h1>
+      <div id="total-stars"></div>
+    </div>
+    <div id="sectors"></div>
+  </div>
+
+  <!-- Atelier -->
+  <div id="editor" class="screen">
+    <div id="ed-tools"></div>
+    <div id="ed-side">
+      <div class="ed-actions">
+        <button id="ed-test" class="big-btn small">▶ Tester (T)</button>
+        <button id="ed-verify" class="ghost-btn">Vérifier</button>
+        <button id="ed-share" class="ghost-btn">Partager</button>
+        <button id="ed-import" class="ghost-btn">Importer</button>
+        <button id="ed-new" class="ghost-btn">Nouveau</button>
+        <button id="ed-back" class="ghost-btn">← Niveaux</button>
+      </div>
+      <div id="ed-verify-out"></div>
+      <div id="ed-props"></div>
+    </div>
+    <div id="ed-status"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div id="hud-sector"></div>
+      <div id="hud-level"></div>
+    </div>
+    <div class="hud-center"><div id="hud-shards"></div></div>
+    <div class="hud-right">
+      <div class="attempts">Lancers <b id="hud-attempts">0</b></div>
+      <button id="btn-help" class="icon-btn help" title="Aide : révéler le début d'une solution (G)" style="display:none">✧</button>
+      <button id="btn-retry" class="icon-btn" title="Rembobiner (R)">↺</button>
+      <button id="btn-hint" class="icon-btn" title="Indice (H)">?</button>
+      <button id="btn-fast" class="icon-btn" title="Accéléré ×3 (maintenir F)">»</button>
+      <button id="btn-sound" class="icon-btn" title="Son (M)">♪</button>
+      <button id="btn-menu" class="icon-btn" title="Niveaux (Échap)">☰</button>
+    </div>
+  </div>
+  <div id="aim-readout"></div>
+  <div id="status"></div>
+  <div id="hint"></div>
+
+  <!-- Résultat -->
+  <div id="result">
+    <div class="panel">
+      <h2 id="res-title">Balise atteinte</h2>
+      <div id="res-stars"></div>
+      <p id="res-sub"></p>
+      <div class="res-btns">
+        <button id="res-retry" class="ghost-btn">Rejouer (R)</button>
+        <button id="res-menu" class="ghost-btn">Niveaux</button>
+        <button id="res-next" class="big-btn">Suivant →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loading"><div class="spinner"></div><p>Calcul d'une orbite stable…</p></div>
+
+  <script src="js/physics.js"></script>
+  <script src="js/levels/s1.js"></script>
+  <script src="js/levels/s2.js"></script>
+  <script src="js/levels/s3.js"></script>
+  <script src="js/levels/s4.js"></script>
+  <script src="js/levels/s5.js"></script>
+  <script src="js/levels/s6.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/gen.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
